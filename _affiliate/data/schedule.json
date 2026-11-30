@@ -1,27 +1,27 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "slots": [
   {
    "slot": 1,
    "name": "昼（短い投稿）",
-   "minute": 771,
-   "time": "12:51",
+   "minute": 721,
+   "time": "12:01",
    "window": "11:30〜13:00",
-   "rest": false
+   "rest": true
   },
   {
    "slot": 2,
    "name": "夕方（役立つ投稿・PR 投稿）",
-   "minute": 1027,
-   "time": "17:07",
+   "minute": 1030,
+   "time": "17:10",
    "window": "17:00〜19:00",
    "rest": false
   },
   {
    "slot": 3,
    "name": "夜（短い投稿）",
-   "minute": 1277,
-   "time": "21:17",
+   "minute": 1238,
+   "time": "20:38",
    "window": "20:30〜22:00",
    "rest": false
   }
