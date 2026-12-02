@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-03",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "木曜の夜、小5が「プリント出し忘れてた」とランドセルから出してきた。くしゃくしゃ。アイロンかけたい気持ちをぐっとこらえる。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "中2の部屋のドア、最近ずっと閉まってる。声かけるタイミングがむずかしい年頃。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "夕飯どうする？って聞いたら小5「なんでもいい」。それがいちばん困る",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
