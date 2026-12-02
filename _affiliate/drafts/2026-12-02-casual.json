@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-02",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "水曜の夕方、冷蔵庫を開けて今夜の献立がまったく浮かばない。5時過ぎるといつもこう。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "朝晩ちょっと冷えてきたのに、中2はまだ半袖で家を出ようとする。上着、持っていってほしい。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "小5の筆箱の中、鉛筆がどれも短くなってる。削るのが面倒なのかな。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
