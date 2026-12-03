@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "min_posts": 3,
  "slots": [
   {
@@ -41,8 +41,8 @@
   {
    "slot": 2,
    "name": "夕方（役立つ投稿・PR 投稿）",
-   "posts": 13,
-   "views": 30,
+   "posts": 12,
+   "views": 32,
    "buckets": [
     {
      "from": 1020,
@@ -75,8 +75,8 @@
      "from": 1110,
      "to": 1140,
      "label": "18:30〜19:00",
-     "posts": 10,
-     "views": 33,
+     "posts": 9,
+     "views": 36,
      "likes": 0.1,
      "best": false
     }

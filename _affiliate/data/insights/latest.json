@@ -1,36 +1,4 @@
 {
- "18357250660220714": {
-  "date": "2026-11-03",
-  "kind": "casual",
-  "draft": "2026-11-03-casual.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/DfQ2QmkjEMe",
-  "metrics": {
-   "views": 178,
-   "likes": 1,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-11-10"
- },
- "18133114189809573": {
-  "date": "2026-11-03",
-  "kind": "value",
-  "draft": "2026-11-03.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/DfRrFS_llc_",
-  "metrics": {
-   "views": 17,
-   "likes": 0,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-11-10"
- },
  "17953594521323202": {
   "date": "2026-11-04",
   "kind": "casual",
@@ -445,7 +413,7 @@
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-03"
+  "fetched": "2026-12-04"
  },
  "18202178569384725": {
   "date": "2026-11-28",
@@ -461,6 +429,38 @@
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-03"
+  "fetched": "2026-12-04"
+ },
+ "17889570987691488": {
+  "date": "2026-12-03",
+  "kind": "casual",
+  "draft": "2026-12-03-casual.json",
+  "post_index": 0,
+  "permalink": "https://www.threads.com/@kotori.family/post/DgeKXOQEayc",
+  "metrics": {
+   "views": 17,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  "own_replies": 0,
+  "fetched": "2026-12-04"
+ },
+ "18099261851163020": {
+  "date": "2026-12-03",
+  "kind": "buzz",
+  "draft": "2026-12-03-buzz.json",
+  "post_index": 0,
+  "permalink": "https://www.threads.com/@kotori.family/post/DgfDMVxG4ib",
+  "metrics": {
+   "views": 51,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  "own_replies": 0,
+  "fetched": "2026-12-04"
  }
 }

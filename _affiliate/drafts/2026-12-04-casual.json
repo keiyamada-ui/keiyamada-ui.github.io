@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-04",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "金曜の夜、中2の部活用の靴下が片方だけ見つからない。洗濯カゴの底まで見たのにない。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "お弁当の日の朝って、冷凍庫の前で一瞬固まる。今日は何を入れよう。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "小5の宿題、リビングのテーブルでやってくれるのはいいけど、消しゴムのカスが広がってるのが気になる。見ないふりしてる。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
