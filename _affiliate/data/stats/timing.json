@@ -1,28 +1,28 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "min_posts": 3,
  "slots": [
   {
    "slot": 1,
    "name": "昼（短い投稿）",
    "posts": 8,
-   "views": 75,
+   "views": 55,
    "buckets": [
     {
      "from": 690,
      "to": 720,
      "label": "11:30〜12:00",
-     "posts": 1,
-     "views": 178,
-     "likes": 1.0,
+     "posts": 0,
+     "views": null,
+     "likes": null,
      "best": false
     },
     {
      "from": 720,
      "to": 750,
      "label": "12:00〜12:30",
-     "posts": 4,
-     "views": 42,
+     "posts": 5,
+     "views": 37,
      "likes": 0.2,
      "best": false
     },
@@ -33,16 +33,19 @@
      "posts": 3,
      "views": 84,
      "likes": 0.0,
-     "best": false
+     "best": true
     }
    ],
-   "prefer": null
+   "prefer": [
+    750,
+    780
+   ]
   },
   {
    "slot": 2,
    "name": "夕方（役立つ投稿・PR 投稿）",
-   "posts": 12,
-   "views": 32,
+   "posts": 11,
+   "views": 33,
    "buckets": [
     {
      "from": 1020,
@@ -75,8 +78,8 @@
      "from": 1110,
      "to": 1140,
      "label": "18:30〜19:00",
-     "posts": 9,
-     "views": 36,
+     "posts": 8,
+     "views": 39,
      "likes": 0.1,
      "best": false
     }
@@ -86,17 +89,17 @@
   {
    "slot": 3,
    "name": "夜（短い投稿）",
-   "posts": 9,
-   "views": 86,
+   "posts": 10,
+   "views": 82,
    "buckets": [
     {
      "from": 1230,
      "to": 1260,
      "label": "20:30〜21:00",
-     "posts": 2,
-     "views": 224,
-     "likes": 1.0,
-     "best": false
+     "posts": 3,
+     "views": 167,
+     "likes": 0.7,
+     "best": true
     },
     {
      "from": 1260,
@@ -117,7 +120,10 @@
      "best": false
     }
    ],
-   "prefer": null
+   "prefer": [
+    1230,
+    1260
+   ]
   }
  ]
 }

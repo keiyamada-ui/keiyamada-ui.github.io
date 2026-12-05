@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-05",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-05",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "土曜の朝7時、部活の練習着に穴が開いてるの今さら言われても困る。もっと早く出してほしい。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "13時前。小5が塾の宿題プリント忘れたってカバンひっくり返してる。部屋で探してくれればいいのに。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "夕方5時過ぎ、中2の部活の水筒パッキンがどこ探してもない。明日も朝から使うのにどうしよう。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
