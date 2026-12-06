@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-06",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-06",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "日曜朝7時。中2の部活のすね当てが片方見当たらないって大騒ぎしてる。自分で管理してほしいな。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "小5の絵の具セット、日曜の20時になって筆がカピカピのまま出てきた。今から洗ってもきれいに落ちなさそう。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "17時過ぎ。中2の部活リュックの底から丸まった体操着が出てきた。明日月曜なのにどうするつもりなんだろ。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
