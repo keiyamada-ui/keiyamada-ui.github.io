@@ -409,7 +409,8 @@ function planEl(pl, compact) {
       el("div", { class: "up" }, [el("span", { text: "🎯 利確1" }), el("b", { text: y(pl.tp1) }), el("small", { text: pc(pl.tp1_pct) })]),
       el("div", { class: "in" }, [el("span", { text: "🛒 買い" }), el("b", { text: y(pl.entry) }), el("small", { text: "目安" })]),
       el("div", { class: "down" }, [el("span", { text: "🛑 損切り" }), el("b", { text: y(pl.stop) }), el("small", { text: pc(pl.stop_pct) })])]),
-    el("div", { class: "exh", text: "🛒 買うタイミング" }), el("ul", {}, pl.entry_how.map(t => el("li", { text: t }))),
+    el("div", { class: "exh", text: "🛒 買うタイミング" }), el("ul", {}, [...pl.entry_how.map(t => el("li", { text: t })),
+      el("li", { class: "muted", text: "📅 月曜・金曜は、寄り付きより大引けで買うほうが有利（日経平均は1965年以降、この2曜日の日中が平均でマイナス）" })]),
     el("div", { class: "exh", text: "🛑 損切りの根拠" }), el("p", { class: "plan", text: pl.stop_why }),
     el("div", { class: "exh", text: "📏 ルール" }), el("ul", {}, pl.rules.map(t => el("li", { text: t })))]);
 }

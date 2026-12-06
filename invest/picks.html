@@ -139,6 +139,9 @@ function renderDT() {
   }
   if (DT.today && DT.today.short && DT.today.short.length) {
     const sh = DT.today.short.filter(x => x.tz !== false);
+    const nd = new Date(DT.today.date + "T00:00:00Z"); do nd.setUTCDate(nd.getUTCDate() + 1); while (nd.getUTCDay() === 0 || nd.getUTCDay() === 6);
+    const wn = "日月火水木金土"[nd.getUTCDay()], wmark = { 月: ["◎", "空売りの成績が良い曜日"], 火: ["◎", "空売りの成績が良い曜日"], 水: ["△", "成績が弱めの曜日。枚数を控えめに"], 木: ["△", "成績が弱めの曜日。枚数を控えめに"], 金: ["○", "ふつう"] }[wn];
+    const madeLate = DT.today.made_at && new Date(DT.today.made_at) > nd;   // 次の営業日の9:00（日本時間）= その日の0:00（UTC）
     b.push(el("h2", { text: `📉 翌営業日の空売り候補（${md(DT.today.date)} に3%以上上げた銘柄）` }),
       el("section", { class: "card" }, [
         el("div", { style: { fontSize: "12.5px", lineHeight: "1.7" } }, [
@@ -146,7 +149,11 @@ function renderDT() {
           "① 朝、下の銘柄のうち ", el("b", { text: "寄り付きが前日終値より+6%以上" }), " 高く始まったものだけが対象（窓が大きい順に3つまで）", el("br"),
           "② ", el("b", { text: "寄り付き〜9:10 までに売る" }), "（9:30 以降に売ると利益は半分以下）", el("br"),
           "③ 買い戻しは ", el("b", { text: "売値より5%下に指値" }), "。届かなければ ", el("b", { text: "大引け前に必ず買い戻す" }), el("br"),
-          "④ 決算発表の直後の銘柄は対象外。1銘柄の金額は小さく（1回で−20%前後の負けもあり得る）"]),
+          "④ 決算発表の直後の銘柄は対象外。1銘柄の金額は小さく（1回で−20%前後の負けもあり得る）", el("br"),
+          "⑤ 保険の損切りは ", el("b", { text: "売値の8%上に逆指値" }), "（3〜5%の狭い損切りは、いったん上げてから下がる動きに掛かって成績が悪化）"]),
+        el("div", { style: { margin: "8px 0 2px", fontSize: "12.5px" } }, [el("b", { text: `${md(nd.toISOString().slice(0, 10))}（${wn}）の曜日の目安：${wmark[0]} ` }), wmark[1],
+          el("span", { class: "muted", style: { fontSize: "11px" }, text: "（5年検証の傾向。差は大きくないので参考程度）" })]),
+        madeLate ? el("div", { class: "warnbox", text: "⚠ この候補は作成が遅れ、上の日の寄り付きに間に合っていません。次の候補をお待ちください。" }) : "",
         el("div", { class: "muted", style: { fontSize: "11.5px", margin: "6px 0" }, text: "前日の終値 → +6%の目安の値段。空売りできるか（在庫・入札）は証券会社の画面で確認してください。" }),
         ...sh.slice(0, 40).map(x => el("a", { href: `stock.html?c=${x.c}`, style: { display: "grid", gridTemplateColumns: "1.5fr .8fr 1.2fr", gap: "6px", padding: "5px 0", borderTop: "1px dashed var(--line)", fontSize: "12.5px", color: "inherit", textDecoration: "none" } }, [
           el("span", { text: `${x.n}（${x.c}）` }), el("span", { class: "up", text: `+${(x.chg * 100).toFixed(1)}%` }),
@@ -193,8 +200,8 @@ function renderDT() {
   }
   if (PP && PP.reb_days) {
     const yen = v => (v > 0 ? "+" : "") + Math.round(v || 0).toLocaleString() + "円", cls = v => v > 0 ? "up" : v < 0 ? "down" : "", rs = PP.reb_stats || {};
-    b.push(el("h2", { text: "🔁 リバウンド狙い（前日に3%以上下げた銘柄）" }),
-      el("p", { class: "muted", style: { margin: "-4px 4px 8px", fontSize: "12px" }, text: "【5年分の検証では毎年マイナスでした。参考として記録だけ続けます】前日に3%以上下げた銘柄（決算の前後・+6%以上の窓は除く）から、9:10に出来高の倍率が高い3つを買い、14:50に売る。過去60日では前半プラス・後半ほぼゼロで、まだ証明されていません。" }),
+    b.push(el("h2", { text: "🔁 リバウンド狙い（停止しました）" }),
+      el("p", { class: "muted", style: { margin: "-4px 4px 8px", fontSize: "12px" }, text: "【5年分の検証で毎年マイナス、模擬売買でも12日で−19,670円だったため、12/6に停止しました。下はそれまでの記録です】前日に3%以上下げた銘柄（決算の前後・+6%以上の窓は除く）から、9:10に出来高の倍率が高い3つを買い、14:50に売る。過去60日では前半プラス・後半ほぼゼロで、まだ証明されていません。" }),
       el("div", { class: "kpi" }, [
         el("div", {}, [el("b", { class: cls(rs.pnl), text: rs.trades ? yen(rs.pnl) : "–" }), el("small", { text: `模擬の損益（${rs.days || 0}日）` })]),
         el("div", {}, [el("b", { text: rs.win == null ? "–" : Math.round(rs.win * 100) + "%" }), el("small", { text: `勝率（${rs.trades || 0}回）` })]),
