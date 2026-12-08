@@ -143,7 +143,8 @@ function renderDT() {
     const lab = { "6-10": "+6〜10%", "10-15": "+10〜15%", "15+": "+15%〜" };
     const parts = Object.entries(sm.by_gap).map(([g, v]) => el("span", { style: { whiteSpace: "nowrap", marginRight: "8px" } }, [
       `窓${lab[g]}：`, el("b", { class: "down", text: "目標" + pct(v.tgt) }), "・", el("b", { class: "up", text: "損切" + pct(v.stop + v.both) }),
-      "・期待", el("b", { class: v.exp_pct > 0 ? "down" : "up", text: sg(v.exp_pct) }), el("small", { class: "muted", text: `（${v.n}回）` })]));
+      "・期待", el("b", { class: v.exp_pct > 0 ? "down" : "up", text: sg(v.exp_pct) }),
+      "・引けまで", el("b", { class: v.close_pct > 0 ? "down" : "up", text: sg(v.close_pct) }), el("small", { class: "muted", text: `（${v.n}回）` })]));
     const o = sm.own;
     const own = o && o.n >= 2 ? el("div", {}, ["この銘柄の過去：", `${o.n}回 → 目標${pct(o.tgt)}・損切${pct(o.stop + o.both)}・期待`,
       el("b", { class: o.exp_pct > 0 ? "down" : "up", text: sg(o.exp_pct) })]) : "";
@@ -170,7 +171,7 @@ function renderDT() {
         el("div", { class: "muted", style: { fontSize: "11.5px", margin: "0 0 6px", lineHeight: "1.6" } }, ["🕰 ", el("b", { text: "タイムマシン" }),
           "：過去5年の似た場面（同じくらいの窓・前日も上昇・同じ規模）で寄り付きに空売りしたとき、",
           el("b", { class: "down", text: "目標（5%下）" }), "と", el("b", { class: "up", text: "損切り（8%上）" }),
-          "のどちらに届いたか。「期待」は1回あたりの平均の損益（同じ日に両方へ届いた日は、損切りが先だったとみなす厳しめの計算）。"]),
+          "のどちらに届いたか。「期待」は目標・損切りを置いた場合の1回あたりの平均、「引けまで」は置かずに大引けで買い戻した場合の平均（同じ日に両方へ届いた日は、損切りが先だったとみなす厳しめの計算）。期待がマイナスの欄の場面は見送るのが無難。"]),
         ...sh.slice(0, 40).map(x => el("a", { href: `stock.html?c=${x.c}`, style: { display: "grid", gridTemplateColumns: "1.5fr .8fr 1.2fr", gap: "6px", padding: "5px 0", borderTop: "1px dashed var(--line)", fontSize: "12.5px", color: "inherit", textDecoration: "none" } }, [
           el("span", { text: `${x.n}（${x.c}）` }), el("span", { class: "up", text: `+${(x.chg * 100).toFixed(1)}%` }),
           el("span", { text: `${Math.round(x.pc).toLocaleString()} → ${Math.ceil(x.pc * 1.06).toLocaleString()}円以上` }),
