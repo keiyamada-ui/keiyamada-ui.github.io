@@ -1,0 +1,72 @@
+[
+  {
+    "date": "2026-12-09",
+    "source": "books",
+    "id": "9784866671093",
+    "name": "小学生のうちに身につけたい! 「勉強」のキホン",
+    "theme_id": "4d4d01c291",
+    "theme": "勉強法 中学生",
+    "origin": "AI",
+    "hidden_gem": true
+  },
+  {
+    "date": "2026-12-09",
+    "source": "ichiba",
+    "id": "uh-original:10000012",
+    "name": "ユーエイチオリジナル 手袋 キッズ スポーツグローブ ストレッチ タッチパネル対応 防寒 保温 透湿 UPF50+ UVカット率99.9% 滑り止め付き 速乾 黒 S-L トレーニング ランニング サッカー 陸上 野球 サイクリング ジュニア",
+    "theme_id": "0d9e6bf985",
+    "theme": "手袋 中学生",
+    "origin": "手動投稿ストック",
+    "hidden_gem": false
+  },
+  {
+    "date": "2026-12-09",
+    "source": "ichiba",
+    "id": "style-depot:10001318",
+    "name": "【正規品】ヨガワークス ヨガマット ピラティスマット 12mm yogaworks ヨガ マット YOGAマット ストレッチ 筋トレ ストレッチマット ヨガ 10mm 以上 フロアエクササイズ トレーニングマット 厚手 ピラティス 宅トレ 厚め 人気 おうちヨガ 送料無料",
+    "theme_id": "",
+    "theme": "",
+    "origin": "楽天ROOM",
+    "hidden_gem": false
+  },
+  {
+    "date": "2026-12-09",
+    "source": "ichiba",
+    "id": "calinou:10002089",
+    "name": "【ポイント5倍】【楽天ランキング1位】白手袋 子供 スムス手袋 綿手袋 保護 かきむしり対策 防止 手袋 12組 綿 掻きむしり 爪噛み対策 手荒れ 幼児 小学生 子供 キッズ 女性 就寝用 乾燥対策 就寝中 ケア 保護 綿100％ コットン おやすみ手袋 秋冬",
+    "theme_id": "",
+    "theme": "",
+    "origin": "楽天ROOM",
+    "hidden_gem": false
+  },
+  {
+    "date": "2026-12-09",
+    "source": "ichiba",
+    "id": "ufit-shop:10000039",
+    "name": "【プロアスリート愛用】uFit Exercise Mat ヨガマット 8mm TPE 90cm*200cm 61cm*183cm 厚手 幅広 大きめ 痛くない 滑らない ブルー ピンク グレー ベージュ 防水 収納バンド 日本ブランド ストレッチマット トレーニングマット 筋トレマット ピラティスマット エクササイズ",
+    "theme_id": "",
+    "theme": "",
+    "origin": "楽天ROOM",
+    "hidden_gem": false
+  },
+  {
+    "date": "2026-12-09",
+    "source": "ichiba",
+    "id": "auc-yamatoya:10002350",
+    "name": "[メール便送料無料] アディダス キッズ＆ジュニア ニット手袋【日本製】正規品 adidas 031129 男子 女子 子供 9才10才11才12才 防寒 スポーツ 通学 クラブ 部活 サッカー 野球 マラソン 小学校 小学生 中学生 滑り止め付 自転車 冬 雪遊び スノーグローブ 3q8 siz/eiz/rkg",
+    "theme_id": "",
+    "theme": "",
+    "origin": "楽天ROOM",
+    "hidden_gem": false
+  },
+  {
+    "date": "2026-12-09",
+    "source": "ichiba",
+    "id": "zi-onkids:10000139",
+    "name": "《楽天スーパーSALE 20％OFF!! 1390円 → 1112円》BATMANペイントプリントロンT キッズ 子供服 男の子 女の子 長袖Tシャツ ロンティー おしゃれ ティーシャツ バットマン キャラクター 秋物 秋服 ジュニア 韓国子供服 110cm 120cm 130cm 140cm 150cm 160cm「B43-00」",
+    "theme_id": "",
+    "theme": "",
+    "origin": "楽天ROOM",
+    "hidden_gem": false
+  }
+]

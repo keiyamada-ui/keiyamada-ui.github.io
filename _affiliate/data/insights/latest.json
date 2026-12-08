@@ -1,52 +1,4 @@
 {
- "18070307627521002": {
-  "date": "2026-11-06",
-  "kind": "value",
-  "draft": "2026-11-06.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/DfZL6wIG33X",
-  "metrics": {
-   "views": 13,
-   "likes": 0,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-11-13"
- },
- "18121459055100673": {
-  "date": "2026-11-08",
-  "kind": "pr",
-  "draft": "2026-11-08.json",
-  "post_index": 2,
-  "permalink": "https://www.threads.com/@kotori.family/post/Dfeh_XrlijW",
-  "metrics": {
-   "views": 0,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 1,
-  "fetched": "2026-11-15"
- },
- "18134796397702630": {
-  "date": "2026-11-08",
-  "kind": "casual",
-  "draft": "2026-11-08-casual.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/Dfe4zU7lnzg",
-  "metrics": {
-   "views": 7,
-   "likes": 0,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-11-15"
- },
  "17916182940497452": {
   "date": "2026-11-09",
   "kind": "value",
@@ -381,7 +333,7 @@
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-06"
+  "fetched": "2026-12-09"
  },
  "18099261851163020": {
   "date": "2026-12-03",
@@ -397,7 +349,7 @@
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-06"
+  "fetched": "2026-12-09"
  },
  "18172152877524757": {
   "date": "2026-12-04",
@@ -413,7 +365,7 @@
    "quotes": 0
   },
   "own_replies": 1,
-  "fetched": "2026-12-06"
+  "fetched": "2026-12-09"
  },
  "18112759523194212": {
   "date": "2026-12-05",
@@ -422,13 +374,29 @@
   "post_index": 0,
   "permalink": "https://www.threads.com/@kotori.family/post/DgkZ9fAES1x",
   "metrics": {
-   "views": 187,
+   "views": 188,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-06"
+  "fetched": "2026-12-09"
+ },
+ "18112482143213973": {
+  "date": "2026-12-06",
+  "kind": "pr",
+  "draft": "2026-12-06.json",
+  "post_index": 2,
+  "permalink": "https://www.threads.com/@kotori.family/post/DgmpXqEG7sN",
+  "metrics": {
+   "views": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  "own_replies": 1,
+  "fetched": "2026-12-09"
  }
 }

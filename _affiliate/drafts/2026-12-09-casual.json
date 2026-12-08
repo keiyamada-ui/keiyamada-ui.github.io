@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-09",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "水曜の朝7時半、中2が部活のゼッケンないって騒いでる。安全ピンだけ転がってて困るな。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "17時過ぎ。小5の連絡帳袋から角が折れたノートが出てきた。どうやって詰めたらこうなるんだろ。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "部活のウインドブレーカー、水曜の夜21時に出されても困る。明日も朝練なのに今言われてもな。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
