@@ -137,6 +137,18 @@ function renderDT() {
           ...(d.trades.length ? d.trades.map(tline) : [el("div", { class: "muted", style: { fontSize: "12px" }, text: "売買なし" })])])));
     }
   }
+  function simEl(sm) {   // タイムマシンの結果（窓の大きさ別と、この銘柄自身の過去）
+    if (!sm || !sm.by_gap) return "";
+    const pct = v => Math.round(v * 100) + "%", sg = v => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+    const lab = { "6-10": "+6〜10%", "10-15": "+10〜15%", "15+": "+15%〜" };
+    const parts = Object.entries(sm.by_gap).map(([g, v]) => el("span", { style: { whiteSpace: "nowrap", marginRight: "8px" } }, [
+      `窓${lab[g]}：`, el("b", { class: "down", text: "目標" + pct(v.tgt) }), "・", el("b", { class: "up", text: "損切" + pct(v.stop + v.both) }),
+      "・期待", el("b", { class: v.exp_pct > 0 ? "down" : "up", text: sg(v.exp_pct) }), el("small", { class: "muted", text: `（${v.n}回）` })]));
+    const o = sm.own;
+    const own = o && o.n >= 2 ? el("div", {}, ["この銘柄の過去：", `${o.n}回 → 目標${pct(o.tgt)}・損切${pct(o.stop + o.both)}・期待`,
+      el("b", { class: o.exp_pct > 0 ? "down" : "up", text: sg(o.exp_pct) })]) : "";
+    return el("div", { style: { gridColumn: "1 / -1", fontSize: "11.5px", lineHeight: "1.6", marginTop: "-2px" } }, ["🕰 ", ...parts, own]);
+  }
   if (DT.today && DT.today.short && DT.today.short.length) {
     const sh = DT.today.short.filter(x => x.tz !== false);
     const nd = new Date(DT.today.date + "T00:00:00Z"); do nd.setUTCDate(nd.getUTCDate() + 1); while (nd.getUTCDay() === 0 || nd.getUTCDay() === 6);
@@ -155,9 +167,14 @@ function renderDT() {
           el("span", { class: "muted", style: { fontSize: "11px" }, text: "（5年検証の傾向。差は大きくないので参考程度）" })]),
         madeLate ? el("div", { class: "warnbox", text: "⚠ この候補は作成が遅れ、上の日の寄り付きに間に合っていません。次の候補をお待ちください。" }) : "",
         el("div", { class: "muted", style: { fontSize: "11.5px", margin: "6px 0" }, text: "前日の終値 → +6%の目安の値段。空売りできるか（在庫・入札）は証券会社の画面で確認してください。" }),
+        el("div", { class: "muted", style: { fontSize: "11.5px", margin: "0 0 6px", lineHeight: "1.6" } }, ["🕰 ", el("b", { text: "タイムマシン" }),
+          "：過去5年の似た場面（同じくらいの窓・前日も上昇・同じ規模）で寄り付きに空売りしたとき、",
+          el("b", { class: "down", text: "目標（5%下）" }), "と", el("b", { class: "up", text: "損切り（8%上）" }),
+          "のどちらに届いたか。「期待」は1回あたりの平均の損益（同じ日に両方へ届いた日は、損切りが先だったとみなす厳しめの計算）。"]),
         ...sh.slice(0, 40).map(x => el("a", { href: `stock.html?c=${x.c}`, style: { display: "grid", gridTemplateColumns: "1.5fr .8fr 1.2fr", gap: "6px", padding: "5px 0", borderTop: "1px dashed var(--line)", fontSize: "12.5px", color: "inherit", textDecoration: "none" } }, [
           el("span", { text: `${x.n}（${x.c}）` }), el("span", { class: "up", text: `+${(x.chg * 100).toFixed(1)}%` }),
-          el("span", { text: `${Math.round(x.pc).toLocaleString()} → ${Math.ceil(x.pc * 1.06).toLocaleString()}円以上` })]))]));
+          el("span", { text: `${Math.round(x.pc).toLocaleString()} → ${Math.ceil(x.pc * 1.06).toLocaleString()}円以上` }),
+          simEl(x.sim)]))]));
   }
   if (PP && PP.short_days) {
     const yen = v => (v > 0 ? "+" : "") + Math.round(v || 0).toLocaleString() + "円", cls = v => v > 0 ? "up" : v < 0 ? "down" : "", ss = PP.short_stats || {};
