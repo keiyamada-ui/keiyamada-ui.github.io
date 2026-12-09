@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-10",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-10",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "木曜朝7時。中2が部活のネックウォーマーないって騒いでる。昨日どこ置いたのか覚えててほしい。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "夜21時前、小5が明日学校でコンパス使うって急に言ってきた。こんな時間に言われても探す気になれない。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "中2の部活手袋、木曜の夕方に見たら片方だけ真っ黒になってる。明日も使うのに今から洗うの面倒だな。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
