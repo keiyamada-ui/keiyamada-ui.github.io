@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-11",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-11",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "金曜18時、玄関のど真ん中に小5の上履き袋が転がってる。週末洗うのはいいけど、せめて端に寄せてほしい。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "夜21時過ぎ。中2の勉強机の上にプリントの山ができてて、勝手に片付けたい衝動をぐっとこらえてる。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "冬の習い事送迎、夜の駐車場で待つ時間が一番冷える。みんな車の中で暖房つけっぱなしにしてるのかな。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
