@@ -16,6 +16,7 @@ import checks
 import issue_forms
 import prompts
 import sources
+import variety
 
 MAX_ATTEMPTS = 3
 NETA_LABEL = "ネタ帳"
@@ -131,6 +132,7 @@ def make_buzz(config, today, generate, pats, drafts_dir, collect=sources.collect
                          for i, d in enumerate(result["drafts"]) if i != chosen],
         "score": {k: pick[k] for k in ("empathy", "reply", "share", "human")},
         "research": research[:4000], "sources_failed": failed, "headline_count": len(headlines),
+        "openings": dict(variety.CURRENT),
     }
 
 

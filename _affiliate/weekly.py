@@ -12,6 +12,7 @@ from pathlib import Path
 
 import events
 import push
+import variety
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -54,6 +55,9 @@ def build(today, data=DATA, drafts=HERE / "drafts"):
         "best": {"text": best_text, "views": best["metrics"].get("views", 0), "likes": best["metrics"].get("likes", 0),
                  "permalink": best.get("permalink", "")} if best else None,
         "taught": len(rewrites),
+        # 書き出しの形ごとの成績（この60日。5本以上ある形だけ）
+        "openings": [r for r in variety.opening_ranking(store, drafts, today + datetime.timedelta(days=1))
+                     if r["count"] >= variety.MIN_FORM_POSTS],
         "next_events": events.upcoming(today + datetime.timedelta(days=1)),
     }
 
@@ -67,6 +71,9 @@ def message(r):
     lines = [head]
     if r["best"] and r["best"]["text"]:
         lines.append(f"いちばん見られた投稿: 「{r['best']['text'][:30]}…」（表示 {r['best']['views']:,}）")
+    forms = r.get("openings") or []
+    if len(forms) >= 2:
+        lines.append(f"書き出しの形: よく伸びた「{forms[0]['form']}」／伸びなかった「{forms[-1]['form']}」")
     if r["next_events"]:
         lines.append("これからの行事: " + "、".join(r["next_events"][:3]))
     lines.append(f"今週 AI に教えた数: {r['taught']}" if r["taught"] else "気になる投稿は「私ならこう書く」で教えてね")
