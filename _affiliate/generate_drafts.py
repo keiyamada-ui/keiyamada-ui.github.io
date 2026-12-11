@@ -390,6 +390,8 @@ def save_post_data(md_path, title, kind, today, result, errors, warnings, chosen
                    "thread_parts": p.get("thread_parts") or [],
                    "reply_text": p.get("reply_text_with_link", "")} for p in result["posts"]],
         "room_comment": result["room_comment"],
+        # この日に使った書き出しの形（反響から、伸びた形を学ぶため。variety.opening_ranking）
+        "openings": dict(variety.CURRENT),
     }
     path = Path(md_path).with_suffix(".json")
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -1039,7 +1041,8 @@ def main(argv=None):
     prompts.LEARNED_NOTE = learn.note(DATA / "learned.json")
     # 最近使いすぎの言い回しを避け、書き出しの形を毎日変える
     prompts.VARIETY_NOTE, checks.OVERUSED[:] = variety.setup(
-        today, DATA / "posted", Path(os.environ.get("KOTORI_DRAFTS_DIR", HERE / "drafts")))
+        today, DATA / "posted", Path(os.environ.get("KOTORI_DRAFTS_DIR", HERE / "drafts")),
+        store=timing._load(DATA / "insights" / "latest.json", {}))
     # 投稿者本人の書き直し・お手本・👍👎（いちばん優先のお手本）
     prompts.REWRITE_NOTE = rewrites.note(HERE / "data" / "rewrites.json")
     if not args.dry_run:  # 時間帯ごとの成績を出し直してから、今日の投稿予定（時刻はランダム）を管理画面用に保存

@@ -104,3 +104,49 @@ def test_weekly_report(tmp_path):
     assert r["best"]["text"] == "靴下を片方だけ"
     text = weekly.message(r)
     assert "フォロワー +3" in text and "靴下" in text
+
+
+def _metrics(views, likes):
+    return {"views": views, "likes": likes, "replies": 0, "reposts": 0, "quotes": 0}
+
+
+def test_opening_ranking_and_rotation(tmp_path):
+    # 10日分：役立つ投稿の1本目に使った形を下書きに残し、反響を付ける
+    store = {}
+    good = variety.OPENINGS[2]   # 読む人への問いかけ
+    bad = variety.OPENINGS[6]    # ちょっとした発見や豆知識から
+    for i in range(10):
+        day = DAY - datetime.timedelta(days=i + 1)
+        form = good if i % 2 == 0 else bad
+        name = f"{day.isoformat()}.json"
+        (tmp_path / name).write_text(json.dumps({
+            "posts": [{"type": "value", "text": "a"}, {"type": "value", "text": "b"}, {"type": "pr", "text": "c"}],
+            "openings": {"役立つ投稿の1本目": form}}), encoding="utf-8")
+        store[f"m{i}"] = {"date": day.isoformat(), "kind": "value", "draft": name, "post_index": 0,
+                          "own_replies": 0, "metrics": _metrics(1000 if form == good else 100, 10 if form == good else 1)}
+    ranking = variety.opening_ranking(store, tmp_path, DAY)
+    assert ranking[0]["form"] == variety.form_name(good) and ranking[0]["count"] == 5
+    assert ranking[-1]["form"] == variety.form_name(bad)
+    forms = variety.rotation(ranking)
+    assert forms.count(good) == 2 and bad not in forms
+    # 本数が足りないときは、今まで通り
+    assert variety.rotation([dict(r, count=4) for r in ranking]) == variety.OPENINGS
+    # setup が今日の形を覚え、注意書きにも入る
+    note, _ = variety.setup(DAY, tmp_path / "none", tmp_path, store=store)
+    assert variety.CURRENT and set(variety.CURRENT) == set(variety.SLOTS)
+    assert all(v in note for v in variety.CURRENT.values())
+
+
+def test_slot_of():
+    posts = [{"type": "value"}, {"type": "value"}, {"type": "pr"}, {"type": "casual"}]
+    assert [variety.slot_of(posts, i) for i in range(5)] == ["役立つ投稿の1本目", "役立つ投稿の2本目", "PR 投稿", None, None]
+    assert variety.slot_of([{"type": "buzz"}], 0) == "集客投稿"
+
+
+def test_old_drafts_use_the_day_rotation(tmp_path):
+    day = DAY - datetime.timedelta(days=2)
+    (tmp_path / "d.json").write_text(json.dumps({"posts": [{"type": "pr", "text": "x"}]}), encoding="utf-8")
+    store = {"a": {"date": day.isoformat(), "kind": "pr", "draft": "d.json", "post_index": 0, "own_replies": 0,
+                   "metrics": _metrics(500, 5)}}
+    ranking = variety.opening_ranking(store, tmp_path, DAY)
+    assert ranking == [{"form": variety.form_name(variety.openings(day)["PR 投稿"]), "count": 1, "avg": 10.0}]
