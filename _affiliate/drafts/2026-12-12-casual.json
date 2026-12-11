@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-12",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "ソファーの真ん中に中2のベンチコート。土曜の昼13時にこれやられると本当に座る場所がない。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "土曜朝8時前。小5の水筒を洗おうとしたら昨日の麦茶が満タンで残ってた。帰ったらすぐ出してほしい。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "土曜19時。中2が塾に持っていく軽食、毎週おにぎりばかりで飽きられる。みんな何持たせてるんだろ。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
