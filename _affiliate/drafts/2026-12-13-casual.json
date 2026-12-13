@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-13",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-13",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "日曜14時。リビングのラグの上に中2の通学リュックが転がってて、掃除機かけるのに邪魔で仕方ない。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "洗濯カゴの底から出てきた小5の給食エプロン。日曜の夜20時に見つけても、今から部屋干しする場所ないよ。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "ソファの隙間に小5の裁縫セットの針山が挟まってた。日曜17時に冷や汗。危ないから使ったらすぐ箱に戻して。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
