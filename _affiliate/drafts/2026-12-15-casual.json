@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-15",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-15",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "脱いだ靴下が裏返しのまま洗面所に転がってる。表に戻して洗濯機に入れてほしい、触るの地味にストレス。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "朝の洗面台、鏡一面に中2の寝癖直しスプレーが飛び散ってて思わず拭き掃除。拭く側の身にもなって。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "冬の体育、ジャージの下に長袖インナー着せていいのか迷う。学校によって指定とか厳しいのかな。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
