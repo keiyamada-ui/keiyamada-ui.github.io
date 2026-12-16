@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-17",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-17",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "玄関に脱ぎっぱなしの靴を揃えるところから始まる朝。きれいに揃えて脱ぐだけで気持ちいいのに。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "中2の部屋、プリントの山ができてるのを見るだけで片付けたくてソワソワする。勝手に触ると怒られるし。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "朝の連絡帳サイン、シャチハタが毎日ペン立てから消えてて地味に探すの疲れる。使ったら定位置に戻して。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
