@@ -1,20 +1,4 @@
 {
- "18119779016044710": {
-  "date": "2026-11-17",
-  "kind": "casual",
-  "draft": "2026-11-17-casual.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/Df09s0jlepw",
-  "metrics": {
-   "views": 27,
-   "likes": 1,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-11-24"
- },
  "18449025664181680": {
   "date": "2026-11-18",
   "kind": "pr",
@@ -254,5 +238,21 @@
   },
   "own_replies": 1,
   "fetched": "2026-12-09"
+ },
+ "17959766562318855": {
+  "date": "2026-12-17",
+  "kind": "pr",
+  "draft": "2026-12-17.json",
+  "post_index": 2,
+  "permalink": "https://www.threads.com/@kotori.family/post/DhCy7RtlVEt",
+  "metrics": {
+   "views": 15,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  "own_replies": 1,
+  "fetched": "2026-12-18"
  }
 }

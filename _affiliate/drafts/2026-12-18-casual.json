@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-18",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-18",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "金曜夕方、持ち帰った上履きが玄関のたたきに直置きされてる。お願いだから袋のまま洗面所まで持って行ってほしい。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "金曜の夜くらい手抜きしたいのに、栄養バランスが気になって結局具だくさん豚汁作ってる。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "中学生のペンケースって中が真っ黒に汚れがちだけど、みんなどのくらいの頻度で洗ったり買い替えたりしてるのかな？",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
