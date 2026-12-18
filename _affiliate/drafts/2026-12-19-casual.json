@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-19",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-19",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "土曜の朝から中2の部活で水筒準備。パッキンの溝までブラシで洗わないと気が済まないの、朝から疲れる。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "リビングのテーブルで宿題したあとの消しゴムのカス、床に払い落とすの本当にやめてほしい。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "中学生の食べる量が増えすぎて、週末の買い出しがカゴ2つでも収まらなくなってきた。みんなどうしてるんだろ。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
