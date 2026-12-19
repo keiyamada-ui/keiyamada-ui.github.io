@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-20",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "洗面台の鏡に飛んだ水滴、見つけるたびに拭かないと落ち着かない。家族には気にしすぎって言われる。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "部活から帰ってきた中2、リュックを部屋の床に直置き。底の汚れが気になってすぐ拭いてしまう。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "日曜の夜、小5のランドセルの中身を確認したくなるのを必死に我慢してる。持ち物チェックって何年生まで見守るべき？",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
