@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-21",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-21",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "脱いだ靴下が裏返しのまま洗濯カゴに入ってるの、戻してから洗うかそのまま洗うかで毎回小さな葛藤がある。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "もうすぐ冬休み。給食が終わる日からの昼ごはん問題、今から献立カレンダー作りたくなってる。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "月曜の朝から中2が「ブレザーの下にパーカー着ていっていい？」って聞いてきた。校則ダメに決まってるでしょ。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
