@@ -312,7 +312,7 @@ async function showRewrite() {
   main.replaceChildren(el("p", { class: "empty", text: "読み込み中…" }));
   const list = (await fresh("_affiliate/data/rewrites.json")) || [];
   const TYPE = { rewrite: "✏️ 書き直し", sample: "🖊️ お手本", good: "👍 良い", bad: "👎 ダメ" };
-  const KN = { buzz: "話題", casual: "つぶやき", value: "役立つ", pr: "PR", "": "" };
+  const KN = { buzz: "話題", casual: "つぶやき", value: "役立つ", pr: "PR", note: "note", "": "" };
   const nodes = [el("p", { class: "note", text: "ここに記録したあなたの書き方を、AI が毎朝いちばん優先のお手本にします（新しいものから、書き直し10件・お手本5件・👍👎 各4件まで）。間違えて記録したものは消せます。" })];
   // お手本を書く（直す前の文がなくてもOK）
   const kindSel = el("select", { style: "font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--box);width:100%" },

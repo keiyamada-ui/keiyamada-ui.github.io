@@ -23,6 +23,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import note_posts  # noqa: E402
 import picks  # noqa: E402
 import timing  # noqa: E402
 from threads import ThreadsClient  # noqa: E402
@@ -30,7 +31,7 @@ from threads import ThreadsClient  # noqa: E402
 JST = datetime.timezone(datetime.timedelta(hours=9))
 SLOT_NAMES = {1: "昼（短い投稿）", 2: "夕方（役立つ投稿・PR 投稿）", 3: "夜（短い投稿）"}
 # 枠ごとに、出すものの優先順（前のものがなければ次を出す）
-SLOT_KINDS = {1: ["casual", "buzz"], 2: ["pr", "value", "casual"], 3: ["buzz", "casual"]}
+SLOT_KINDS = {1: ["note", "casual", "buzz"], 2: ["pr", "value", "casual"], 3: ["buzz", "casual"]}
 # 各枠の時間の幅（日本時間・0時からの分）。毎日この幅の中から時刻をランダムに決める（人が投稿しているように）
 SLOT_WINDOW = {1: (11 * 60 + 30, 13 * 60), 2: (17 * 60, 19 * 60), 3: (20 * 60 + 30, 22 * 60)}
 # GitHub の定期実行は遅れることがあるので、幅の終わりからこの分数までは出してよい
@@ -147,8 +148,9 @@ def _pick_pr(today, config, drafts_dir, posted, done):
     if today < start:
         return None, None, f"アカウントを育てる期間のため、PR 投稿は {start.isoformat()} から始めます"
     last_pr = max((datetime.date.fromisoformat(p["date"]) for p in posted if p["kind"] == "pr"), default=None)
-    if last_pr and (today - last_pr).days < auto["pr_min_interval_days"]:
-        return None, None, f"前回の PR 投稿（{last_pr.isoformat()}）から {auto['pr_min_interval_days']} 日たっていないため、今日はお休みです"
+    interval = note_posts.pr_interval(config, today)  # note を始めたら、少しずつ間隔を広げる
+    if last_pr and (today - last_pr).days < interval:
+        return None, None, f"前回の PR 投稿（{last_pr.isoformat()}）から {interval} 日たっていないため、今日はお休みです"
 
     # 優先順: 推し商品フォーム → 反響のあった話題の PR（3日以内）→ 今日の下書き
     candidates = sorted(Path(drafts_dir).glob("*-item-*.json"))
@@ -196,6 +198,8 @@ def pick(slot, today, config, drafts_dir, posted, skipped=None):
     for kind in SLOT_KINDS[slot]:
         if kind == "pr":
             name, index, reason = _pick_pr(today, config, drafts_dir, posted, done)
+        elif kind == "note":
+            name, index, reason = note_posts.prepare(today, config, drafts_dir, posted)
         else:
             name, index, reason = _pick_simple(kind, today, drafts_dir, done)
         if name:
@@ -221,7 +225,7 @@ def publish(client, post, ids):
     for part in post.get("thread_parts") or []:
         parent = client.post_text(part, reply_to=parent)
         ids.append(parent)
-    if post["type"] == "pr" and post.get("reply_text"):
+    if post["type"] in ("pr", "note") and post.get("reply_text"):
         ids.append(client.post_text(post["reply_text"], reply_to=first))
     return client.permalink(first)
 
@@ -235,12 +239,13 @@ def update_picks(posted_dir, drafts_dir):
         print(f"⚠️ 紹介した物の一覧を更新できませんでした: {str(e)[:150]}")
 
 
-KIND_NAMES = {"buzz": "集客投稿", "casual": "つぶやき", "value": "役立つ投稿", "pr": "PR 投稿"}
+KIND_NAMES = {"buzz": "集客投稿", "casual": "つぶやき", "value": "役立つ投稿", "pr": "PR 投稿", "note": "note の紹介"}
 
 
 def slot_kind_changed(slot, kind):
     """枠の本来の投稿ではなく、代わりのものを出したとき True。"""
-    return SLOT_KINDS[slot][0] != kind
+    usual = next(k for k in SLOT_KINDS[slot] if k != "note")  # note の紹介は、ある日だけ出す物
+    return usual != kind
 
 
 def run(slot, today, config, drafts_dir, posted_dir, client=None, dry_run=False):
@@ -269,13 +274,15 @@ def run(slot, today, config, drafts_dir, posted_dir, client=None, dry_run=False)
             record_posted(posted_dir, today, entry)
         raise
     entry["permalink"] = link
+    if post.get("note_key"):
+        entry["note_key"] = post["note_key"]
     if post.pop("_with_image", False):
         entry["image"] = True
     record_posted(posted_dir, today, entry)
     if post["type"] == "pr":
         update_picks(posted_dir, drafts_dir)
     extra = f"（ツリー {len(post['thread_parts']) + 1} 件）" if post.get("thread_parts") else ""
-    extra += "（返信にリンク）" if post["type"] == "pr" else ""
+    extra += "（返信にリンク）" if post["type"] in ("pr", "note") else ""
     extra += f"（{KIND_NAMES.get(post['type'], '')}）" if slot_kind_changed(slot, post["type"]) else ""
     lines += [f"✅ 投稿しました{extra}: {link or '（リンク取得できず）'}", "", "```text", post["text"].strip(), "```"]
     if post["type"] == "pr" and draft.get("followup"):
