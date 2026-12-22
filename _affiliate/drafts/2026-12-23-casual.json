@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-23",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-23",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "宿題終わったあとのテーブルに残る消しゴムのカス、集めてゴミ箱に捨ててから立ち上がってほしい。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "中2が自分から部屋を片付け始めたときは、だいたいテスト前か現実逃避。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "水筒のパッキン、ちゃんと乾いてるか気になって寝る前にもう一回見に行ってしまう。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
