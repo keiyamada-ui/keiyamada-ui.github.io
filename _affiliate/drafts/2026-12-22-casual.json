@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-22",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-22",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "冬休み前に持ち帰ってきた小5のお道具箱、中の仕切りが全部崩壊してて思わず全部出して並べ直した。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "中2が「明日学校で使う」って前日の夜9時にノートなくなった宣言してくるの、何回経験しても慣れない。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "家族で鍋するとき、取り分け用の箸をどうしても全員分とは別に用意したくなるの私だけかな。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
