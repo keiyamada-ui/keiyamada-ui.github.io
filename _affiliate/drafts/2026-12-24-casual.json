@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-24",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-24",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "部活から帰ってきた中2のリュック、底のほうからぐちゃぐちゃになったプリントが出てくるとため息出る。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "最近、小5の食べる量が急に増えてきて夕飯の白米を何合炊けばいいのか毎日読めない。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "今日はイブだけど中2は普通に塾だし、いつも通りの平日って感じ。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}

@@ -189,7 +189,7 @@
    "quotes": 0
   },
   "own_replies": 1,
-  "fetched": "2026-12-23"
+  "fetched": "2026-12-24"
  },
  "18183108601443846": {
   "date": "2026-12-19",
@@ -205,7 +205,7 @@
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-23"
+  "fetched": "2026-12-24"
  },
  "18134928992510743": {
   "date": "2026-12-19",
@@ -221,7 +221,7 @@
    "quotes": 0
   },
   "own_replies": 1,
-  "fetched": "2026-12-23"
+  "fetched": "2026-12-24"
  },
  "17880326379650278": {
   "date": "2026-12-20",
@@ -237,7 +237,7 @@
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-23"
+  "fetched": "2026-12-24"
  },
  "18003386762826802": {
   "date": "2026-12-20",
@@ -253,7 +253,7 @@
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-23"
+  "fetched": "2026-12-24"
  },
  "17894580780652803": {
   "date": "2026-12-21",
@@ -269,7 +269,7 @@
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-23"
+  "fetched": "2026-12-24"
  },
  "17925294768242732": {
   "date": "2026-12-22",
@@ -285,7 +285,7 @@
    "quotes": 0
   },
   "own_replies": 1,
-  "fetched": "2026-12-23"
+  "fetched": "2026-12-24"
  },
  "18121745585326659": {
   "date": "2026-12-22",
@@ -301,6 +301,22 @@
    "quotes": 0
   },
   "own_replies": 1,
-  "fetched": "2026-12-23"
+  "fetched": "2026-12-24"
+ },
+ "18038667773879961": {
+  "date": "2026-12-23",
+  "kind": "value",
+  "draft": "2026-12-23.json",
+  "post_index": 0,
+  "permalink": "https://www.threads.com/@kotori.family/post/DhSS1zRlpW_",
+  "metrics": {
+   "views": 42,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  "own_replies": 0,
+  "fetched": "2026-12-24"
  }
 }
