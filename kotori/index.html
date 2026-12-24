@@ -330,7 +330,7 @@ document.getElementById("reload").addEventListener("click", () => {
   const posted = posted0 || [];
   // 予定がまだなければ（朝の下書き作りの前）、時間の幅だけ出す
   const plan = sched && sched.date === day ? sched.slots :
-    [[1, "11:30〜13:00", 690], [2, "17:00〜19:00", 1020], [3, "20:30〜22:00", 1230]].map(([slot, w, m]) => ({ slot, window: w, time: "", minute: m, rest: false }));
+    [[1, "11:30〜13:00", 690], [2, "20:00〜21:00", 1200], [3, "21:30〜22:30", 1290]].map(([slot, w, m]) => ({ slot, window: w, time: "", minute: m, rest: false }));
   const KINDNAME = { 1: "短い投稿", 2: "役立つ・PR", 3: "短い投稿" };
   const doneSlots = new Set(posted.filter(p => !p.manual).map(p => p.slot));
   const manual = posted.filter(p => p.manual).length;

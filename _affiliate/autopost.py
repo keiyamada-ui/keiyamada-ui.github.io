@@ -1,7 +1,7 @@
 """作った下書きを Threads に自動で投稿する。
 
     python _affiliate/autopost.py              # 今の時間帯の投稿をする
-    python _affiliate/autopost.py --slot 2     # 夕方の枠（役立つ投稿・PR 投稿）を今すぐ投稿する
+    python _affiliate/autopost.py --slot 2     # 夜の枠（役立つ投稿・PR 投稿）を今すぐ投稿する
     python _affiliate/autopost.py --dry-run    # 何を投稿するかだけ表示する（投稿しない）
     python _affiliate/autopost.py --check      # Threads につながるか・権限・トークンの期限を確認する
 
@@ -29,14 +29,16 @@ import timing  # noqa: E402
 from threads import ThreadsClient  # noqa: E402
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
-SLOT_NAMES = {1: "昼（短い投稿）", 2: "夕方（役立つ投稿・PR 投稿）", 3: "夜（短い投稿）"}
+SLOT_NAMES = {1: "昼（短い投稿）", 2: "夜（役立つ投稿・PR 投稿）", 3: "寝る前（短い投稿）"}
 # 枠ごとに、出すものの優先順（前のものがなければ次を出す）
 SLOT_KINDS = {1: ["note", "casual", "buzz"], 2: ["pr", "value", "casual"], 3: ["buzz", "casual"]}
 # 各枠の時間の幅（日本時間・0時からの分）。毎日この幅の中から時刻をランダムに決める（人が投稿しているように）
-SLOT_WINDOW = {1: (11 * 60 + 30, 13 * 60), 2: (17 * 60, 19 * 60), 3: (20 * 60 + 30, 22 * 60)}
+# 2026-12-24: 役立つ・PR 投稿を 17〜19時 → 20〜21時へ（ことりの記録では夕方の表示が平均17、夜は平均163。
+#   参考にした投稿でも「アフィ投稿は子どもが寝たあとの20〜21時」。短い投稿はその後の21:30〜22:30）
+SLOT_WINDOW = {1: (11 * 60 + 30, 13 * 60), 2: (20 * 60, 21 * 60), 3: (21 * 60 + 30, 22 * 60 + 30)}
 # GitHub の定期実行は遅れることがあるので、幅の終わりからこの分数までは出してよい
 GRACE_MINUTES = 90
-# たまに（だいたい週1回）1日2回だけの日にする。休むのは昼か夜（夕方の役立つ・PR は休まない）
+# たまに（だいたい週1回）1日2回だけの日にする。休むのは昼か寝る前（夜の役立つ・PR は休まない）
 TWO_POST_RATE = 1 / 7
 MIN_GAP_MINUTES = 60  # 遅れを取り戻すときも、投稿どうしは60分以上あける
 FOLLOWUP_DAYS = 3

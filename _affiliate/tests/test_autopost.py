@@ -63,7 +63,7 @@ def write_simple(directory, kind, texts, date="2026-10-25", errors=(), tag=""):
 
 def test_slot_by_time_of_day():
     at = lambda h, m=30: datetime.datetime(2026, 10, 25, h, m, tzinfo=JST)  # noqa: E731
-    assert [autopost.slot_for(at(h)) for h in (9, 12, 18, 21, 23)] == [1, 1, 2, 3, 3]
+    assert [autopost.slot_for(at(h)) for h in (9, 12, 20, 22, 23)] == [1, 1, 2, 3, 3]
 
 
 def test_day_plan_is_random_within_windows_and_stable():
@@ -84,24 +84,24 @@ def test_due_slot_follows_the_days_plan(monkeypatch):
     at = lambda h, m=0: datetime.datetime(2026, 10, 25, h, m, tzinfo=JST)  # noqa: E731
     entry = lambda slot, h, m=0, **k: dict({"date": "2026-10-25", "slot": slot, "draft": "d", "post_index": slot,  # noqa: E731
                                              "kind": "x", "at": at(h, m).isoformat()}, **k)
-    plan = [{"slot": 1, "minute": 12 * 60, "rest": False}, {"slot": 2, "minute": 18 * 60, "rest": False},
-            {"slot": 3, "minute": 21 * 60, "rest": False}]
+    plan = [{"slot": 1, "minute": 12 * 60, "rest": False}, {"slot": 2, "minute": 20 * 60, "rest": False},
+            {"slot": 3, "minute": 21 * 60 + 40, "rest": False}]
     monkeypatch.setattr(autopost, "day_plan", lambda day: plan)
     assert autopost.due_slot(at(11, 50), []) == (None, "今出す枠はありません")
     assert autopost.due_slot(at(12, 0), [])[0] == 1
     assert autopost.due_slot(at(14, 20), [])[0] == 1  # 遅れても、幅の終わりから90分までは出す
     assert autopost.due_slot(at(14, 40), []) == (None, "今出す枠はありません")
-    assert autopost.due_slot(at(18, 10), [entry(1, 12, 5)])[0] == 2
-    slot, reason = autopost.due_slot(at(18, 30), [entry(2, 18, 0)])
+    assert autopost.due_slot(at(20, 10), [entry(1, 12, 5)])[0] == 2
+    slot, reason = autopost.due_slot(at(20, 30), [entry(2, 20, 0)])
     assert slot is None
-    slot, reason = autopost.due_slot(at(21, 20), [entry(2, 20, 50)])
+    slot, reason = autopost.due_slot(at(22, 0), [entry(2, 21, 30)])
     assert slot is None and "60分" in reason  # 続けて出さない
-    assert autopost.due_slot(at(21, 55), [entry(2, 20, 50)])[0] == 3
+    assert autopost.due_slot(at(22, 35), [entry(2, 21, 30)])[0] == 3
     assert autopost.due_slot(at(7, 50), [entry(0, 7, 45, manual=True)]) == (None, "今出す枠はありません")
     # 2回だけの日: 休みの枠は出さず、2回出したら終わり
     plan[2]["rest"] = True
-    assert autopost.due_slot(at(21, 30), [entry(1, 12, 0)]) == (None, "今出す枠はありません")
-    assert "すべて出しました" in autopost.due_slot(at(21, 30), [entry(1, 12, 0), entry(2, 18, 0)])[1]
+    assert autopost.due_slot(at(23, 0), [entry(1, 12, 0)]) == (None, "今出す枠はありません")
+    assert "すべて出しました" in autopost.due_slot(at(23, 0), [entry(1, 12, 0), entry(2, 20, 0)])[1]
 
 
 def test_save_plan(tmp_path):
@@ -298,3 +298,10 @@ def test_no_token_is_a_quiet_skip(monkeypatch, tmp_path):
 def test_token_days_left():
     assert autopost.token_days_left(config(), TODAY) is None
     assert autopost.token_days_left(config(token_updated=datetime.date(2026, 9, 1)), TODAY) == 6
+
+
+def test_pr_slot_is_after_kids_bedtime():
+    # 役立つ・PR 投稿は 20〜21時、短い投稿はそのあと（夕方の表示が夜の1割ほどだったため）
+    assert autopost.SLOT_WINDOW[2] == (20 * 60, 21 * 60)
+    assert autopost.SLOT_WINDOW[3][0] >= autopost.SLOT_WINDOW[2][0] + autopost.MIN_GAP_MINUTES
+    assert autopost.SLOT_KINDS[2][0] == "pr"
