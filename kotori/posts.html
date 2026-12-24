@@ -25,8 +25,8 @@
 // 投稿の枠（autopost.py と同じ）。時刻は毎日この幅の中でランダムに決まる（data/schedule.json）
 const SLOTS = [
   { n: 1, window: "11:30〜13:00", end: 870, plan: "casual", label: "昼・短い投稿" },
-  { n: 2, window: "17:00〜19:00", end: 1230, plan: "value", label: "夕方・役立つ投稿か PR 投稿" },
-  { n: 3, window: "20:30〜22:00", end: 1410, plan: "buzz", label: "夜・短い投稿" },
+  { n: 2, window: "20:00〜21:00", end: 1350, plan: "value", label: "夜・役立つ投稿か PR 投稿" },
+  { n: 3, window: "21:30〜22:30", end: 1440, plan: "buzz", label: "寝る前・短い投稿" },
 ];
 const draftCache = {};
 async function draft(name) {
