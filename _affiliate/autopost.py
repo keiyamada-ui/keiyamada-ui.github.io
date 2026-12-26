@@ -342,12 +342,23 @@ def check_permissions(client):
     return lines
 
 
+def own_username(config):
+    """自分の Threads のユーザーネーム（config.yaml の account.username。無ければ threads_url の @ のあと）。"""
+    account = config.get("account") or {}
+    name = str(account.get("username") or "").strip().lstrip("@")
+    if not name and "/@" in str(account.get("threads_url", "")):
+        name = str(account["threads_url"]).rsplit("/@", 1)[1].strip("/")
+    return name
+
+
 def check(token, config, today):
     client = ThreadsClient(token)
     me = client.me()
     print(f"✅ Threads につながりました: @{me.get('username')}（ID {me.get('id')}）")
-    if me.get("username") != "kotori.family":
-        print("⚠️ kotori.family 以外のアカウントです。トークンを作ったアカウントを確認してください")
+    expected = own_username(config)
+    if expected and me.get("username") != expected:
+        print(f"⚠️ @{expected} 以外のアカウント（@{me.get('username')}）です。トークンを作ったアカウントを確認してください。"
+              "ユーザーネームを変えたときは config.yaml の account.username と threads_url を直してください")
         return 1
     for line in check_permissions(client):
         print(line)
