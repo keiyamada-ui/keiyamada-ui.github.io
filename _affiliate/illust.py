@@ -27,10 +27,21 @@ ROOT = HERE.parent
 OUT_DIR = ROOT / "kotori" / "illust"
 SITE = "https://keiyamada-ui.github.io/kotori/illust/"
 STATE = HERE / "data" / "illust.json"
-REFS = [ROOT / "kotori" / "avatar.png", ROOT / "kotori" / "header.jpg"]
+# 絵の見本。2026-12-26 から Threads は「こむぎパパ」なので、こむぎパパと白いポメラニアンの絵（config の illust.character で戻せる）
+REFS_BY = {"komugipapa": [ROOT / "kotori" / "komugipapa.jpg"],
+           "kotori": [ROOT / "kotori" / "avatar.png", ROOT / "kotori" / "header.jpg"]}
+REFS = REFS_BY["kotori"]
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 DEFAULT_MODELS = ["gemini-3.1-flash-image", "gemini-2.5-flash-image"]
 KEEP = 60
+
+STYLE_KOMUGIPAPA = """Draw ONE illustration in exactly the same art style as the reference image:
+a Japanese anime-style illustration with clean bold outlines, bright warm colors and soft shading (not a photo, not 3D).
+The main character is the SAME man as in the reference: a Japanese man with short messy black hair, black rectangular glasses
+and a navy hoodie (same face, hair and glasses), whole face visible, no face mask.
+A fluffy PURE WHITE Pomeranian with pointed ears (the same dog as the reference) is with him. The dog is ALWAYS white.
+Show the scene with the man and the dog in a cozy home. No other people. Warm, calm, a little funny. Square composition.
+Absolutely NO text, letters, numbers, speech bubbles, logos, brand names, or real products. No realistic photo style."""
 
 STYLE = """Draw ONE illustration in exactly the same art style as the reference images:
 a soft, gentle, hand-drawn picture-book style with delicate thin pencil-like outlines, a pale cream / off-white background,
@@ -89,13 +100,25 @@ def candidates(drafts_dir, today):
 SCHEMA = prompts.obj(ref=prompts.STR, scene=prompts.STR, why=prompts.STR)
 
 
+def character(config):
+    """どの絵で描くか（komugipapa＝こむぎパパと白いポメラニアン／kotori＝小鳥の親子）。"""
+    name = (config.get("illust") or {}).get("character", "kotori")
+    return name if name in REFS_BY else "kotori"
+
+
+WHO = {"komugipapa": ("こむぎパパと白いポメラニアンのイラスト",
+                      "こむぎパパ（黒髪・メガネ・紺のパーカーの男性）と白いポメラニアンのこむぎがその場面を演じる様子"),
+       "kotori": ("ふんわりした小鳥のイラスト", "ことり（小鳥の親子）がその場面を演じる様子")}
+
+
 def choose(config, items, generate):
+    art, actors = WHO[character(config)]
     system = f"""あなたは SNS のイラストの企画担当です。{prompts._persona(config['account'])}
 
-今日の投稿の中から、ふんわりした小鳥のイラストを添えると一番「ほっこり・共感」が増える1本を選び、描く場面を考えてください。
+今日の投稿の中から、{art}を添えると一番「ほっこり・共感」が増える1本を選び、描く場面を考えてください。
 - 子育ての日常・あるある・ちょっとした気持ちが伝わる投稿を優先。情報が多い投稿や、商品の話が中心の投稿は避ける。
-- scene: 英語で、ことり（小鳥の親子）がその場面を演じる様子を具体的に（場所・小物・表情・時間帯）。
-  文字・商品・ロゴ・人間は描かない。季節は、今の季節感のメモに合わせる（季節の話でなければ季節を強調しない）。
+- scene: 英語で、{actors}を具体的に（場所・小物・表情・時間帯）。
+  文字・商品・ロゴ・ほかの人間は描かない。季節は、今の季節感のメモに合わせる（季節の話でなければ季節を強調しない）。
 - ref: 選んだ投稿の ref をそのまま。why: 選んだ理由（日本語で短く）。
 JSON だけを返す。"""
     user = "今日の投稿:\n" + "\n".join(json.dumps(x, ensure_ascii=False) for x in items)
@@ -113,13 +136,14 @@ def _b64(path):
     return {"inline_data": {"mime_type": mime, "data": base64.b64encode(data).decode()}}
 
 
-def draw(scene, models=None, key=None, session=None):
-    """Gemini の画像の AI で1枚描く。返り値: PIL の画像。"""
+def draw(scene, models=None, key=None, session=None, who="kotori"):
+    """Gemini の画像の AI で1枚描く。返り値: PIL の画像。who は komugipapa か kotori（見本と絵柄）。"""
     key = key or os.environ.get("GEMINI_API_KEY")
     if not key:
         raise IllustError("GEMINI_API_KEY がないため、イラストを描けません")
     http = session or requests
-    parts = [_b64(p) for p in REFS if p.exists()] + [{"text": f"{STYLE}\n\nScene: {scene}"}]
+    style = STYLE_KOMUGIPAPA if who == "komugipapa" else STYLE
+    parts = [_b64(p) for p in REFS_BY.get(who, REFS) if p.exists()] + [{"text": f"{style}\n\nScene: {scene}"}]
     last = ""
     names = list(models or DEFAULT_MODELS)
     try:  # 名前が変わっていても動くように、使える画像の AI を一覧から探して足す
@@ -154,7 +178,7 @@ def draw(scene, models=None, key=None, session=None):
 CHECK_SCHEMA = prompts.obj(ok={"type": "boolean"}, problems=prompts.STRS)
 
 
-def check(img, scene, key=None, session=None):
+def check(img, scene, key=None, session=None, who="kotori"):
     """別の AI（Gemini）が画像を見て確かめる。返り値: (OK か, 問題のリスト)。"""
     import llm
     key = key or os.environ.get("GEMINI_API_KEY")
@@ -162,7 +186,8 @@ def check(img, scene, key=None, session=None):
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=85)
     prompt = ("この画像を SNS に載せてよいか厳しく確認してください。NG: 文字・数字・ロゴが入っている／体や顔が崩れている／"
-              "鳥以外の生き物や人間が描かれている／怖い・不潔・暗い印象／写真のようにリアル／場面が次の説明と合っていない。"
+              + ("メガネの男性と白い犬以外の人や生き物が描かれている／犬が白くない／" if who == "komugipapa" else "鳥以外の生き物や人間が描かれている／")
+              + "怖い・不潔・暗い印象／写真のようにリアル／場面が次の説明と合っていない。"
               f"\n場面の説明: {scene}\n"
               f"JSON だけを返す: {json.dumps(CHECK_SCHEMA, ensure_ascii=False)}")
     body = {"contents": [{"role": "user", "parts": [
@@ -207,8 +232,9 @@ def maybe_make(config, today, generate, drafts_dir, posted, state_path=STATE, ou
     plan = choose(config, items, generate)
     img, problems = None, []
     for _ in range(2):  # ダメなら1回だけ描き直す
-        img = drawer(plan["scene"], conf.get("models"))
-        ok, problems = checker(img, plan["scene"])
+        who = character(config)
+        img = drawer(plan["scene"], conf.get("models"), who=who)
+        ok, problems = checker(img, plan["scene"], who=who)
         if ok:
             break
         print(f"🖼️ イラストの確認でひっかかりました（描き直します）: {' / '.join(problems)[:150]}")
