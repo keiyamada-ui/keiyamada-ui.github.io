@@ -49,11 +49,11 @@ def test_maybe_make_attaches_image(tmp_path):
     gen = lambda s, u, schema, tier="standard": {"ref": "2026-10-25-casual.json#0", "scene": "birds packing a school bag", "why": "あるある"}  # noqa: E731
     calls = []
 
-    def checker(img, scene):
+    def checker(img, scene, who="kotori"):
         calls.append(scene)
         return len(calls) > 1, ["文字が入っている"]  # 1回目は不合格 → 描き直し
     ref = illust.maybe_make(CONFIG, TODAY, gen, d, _posted(10), state_path=tmp_path / "s.json", out_dir=tmp_path / "out",
-                            drawer=lambda scene, models: Image.new("RGB", (1200, 1200), (250, 240, 220)), checker=checker)
+                            drawer=lambda scene, models, who="kotori": Image.new("RGB", (1200, 1200), (250, 240, 220)), checker=checker)
     assert ref == "2026-10-25-casual.json#0" and len(calls) == 2
     post = json.loads((d / "2026-10-25-casual.json").read_text(encoding="utf-8"))["posts"][0]
     assert post["image_url"].startswith(illust.SITE) and (tmp_path / "out" / Path(post["image"]).name).exists()
@@ -65,7 +65,7 @@ def test_maybe_make_gives_up_when_check_fails(tmp_path):
     d = _drafts(tmp_path)
     gen = lambda s, u, schema, tier="standard": {"ref": "2026-10-25.json#0", "scene": "x", "why": ""}  # noqa: E731
     ref = illust.maybe_make(CONFIG, TODAY, gen, d, _posted(10), state_path=tmp_path / "s.json", out_dir=tmp_path / "out",
-                            drawer=lambda scene, models: Image.new("RGB", (10, 10)), checker=lambda img, scene: (False, ["崩れ"]))
+                            drawer=lambda scene, models, who="kotori": Image.new("RGB", (10, 10)), checker=lambda img, scene, who="kotori": (False, ["崩れ"]))
     assert ref is None and "image_url" not in json.loads((d / "2026-10-25.json").read_text(encoding="utf-8"))["posts"][0]
 
 
@@ -107,3 +107,28 @@ def test_remove_image(tmp_path):
     assert autopost.remove_image(d, "2026-10-25-casual.json", 0) == 0
     assert "image_url" not in json.loads(p.read_text(encoding="utf-8"))["posts"][0]
     assert autopost.remove_image(d, "../x.json", 0) == 1
+
+
+def test_komugipapa_character_uses_its_own_reference_and_words():
+    assert illust.character(CONFIG) == "komugipapa"
+    assert illust.character({"illust": {"character": "nope"}}) == "kotori"
+    assert illust.REFS_BY["komugipapa"][0].exists()
+    seen = {}
+
+    class S:
+        def get(self, *a, **k):
+            raise RuntimeError("no list")
+
+        def post(self, url, headers, json, timeout):
+            seen["text"] = json["contents"][0]["parts"][-1]["text"]
+            seen["n"] = len(json["contents"][0]["parts"])
+
+            class R:
+                status_code = 404
+                text = ""
+            return R()
+    try:
+        illust.draw("a man and a dog", models=["m"], key="k", session=S(), who="komugipapa")
+    except illust.IllustError:
+        pass
+    assert "PURE WHITE Pomeranian" in seen["text"] and seen["n"] == 2

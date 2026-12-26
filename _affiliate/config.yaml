@@ -127,6 +127,8 @@ room:
 illust:
   enabled: false     # 保留中（イラストは本人があとから付ける）。使うときは true にして、画像の AI を用意する
   every: [7, 10]     # 何回に1回か（この間でランダム）
+  # 絵の主役。komugipapa＝こむぎパパと白いポメラニアン（2026-12-26〜、見本 kotori/komugipapa.jpg）／kotori＝小鳥の親子
+  character: komugipapa
   # 画像を描く AI（上から順に試す。名前が変わったらここを直す）
   models: [gemini-3.1-flash-image, gemini-2.5-flash-image]
 
