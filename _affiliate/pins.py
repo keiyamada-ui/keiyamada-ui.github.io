@@ -112,6 +112,17 @@ def _rounded(img, radius):
     return mask
 
 
+def _account_label():
+    """ピンの下に出す名前と @ユーザーネーム（config.yaml の account から）。"""
+    try:
+        import yaml
+        account = (yaml.safe_load((HERE / "config.yaml").read_text(encoding="utf-8")) or {}).get("account") or {}
+    except Exception:  # noqa: BLE001  設定が読めなくてもピンは作る
+        account = {}
+    handle = str(account.get("username") or "kotori.family").lstrip("@")
+    return str(account.get("name") or "ことり"), handle
+
+
 def render(spec, out_path):
     """縦長（2:3）のピン画像を作る。
 
@@ -201,8 +212,9 @@ def render(spec, out_path):
 
     # 下: ことり と PR
     d.line((pad, footer_top, W - pad, footer_top), fill=tuple(max(0, c - 24) for c in theme["bg"]), width=2)
-    d.text((pad, footer_top + 30), "ことり", font=_font(40, "Black"), fill=INK)
-    d.text((pad, footer_top + 80), "@kotori.family", font=_font(30, "Medium"), fill=SUB)
+    name, handle = _account_label()
+    d.text((pad, footer_top + 30), name, font=_font(40, "Black"), fill=INK)
+    d.text((pad, footer_top + 80), "@" + handle, font=_font(30, "Medium"), fill=SUB)
     cta = "楽天でチェック ›"
     cf = _font(36, "Black")
     cw = d.textlength(cta, font=cf)

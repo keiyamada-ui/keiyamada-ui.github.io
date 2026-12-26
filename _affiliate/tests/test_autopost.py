@@ -305,3 +305,12 @@ def test_pr_slot_is_after_kids_bedtime():
     assert autopost.SLOT_WINDOW[2] == (20 * 60, 21 * 60)
     assert autopost.SLOT_WINDOW[3][0] >= autopost.SLOT_WINDOW[2][0] + autopost.MIN_GAP_MINUTES
     assert autopost.SLOT_KINDS[2][0] == "pr"
+
+
+def test_own_username_comes_from_config():
+    assert autopost.own_username({"account": {"username": "@komugipapa"}}) == "komugipapa"
+    assert autopost.own_username({"account": {"threads_url": "https://www.threads.com/@abc"}}) == "abc"
+    import yaml
+    real = yaml.safe_load((Path(autopost.__file__).parent / "config.yaml").read_text(encoding="utf-8"))
+    assert autopost.own_username(real) == "kotori.family"
+    assert real["account"]["name"] == "こむぎパパ"
