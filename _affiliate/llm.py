@@ -23,6 +23,9 @@ DEFAULT_TIERS = {
 }
 # Gemini の具体的なモデル名は頻繁に入れ替わるため、常に最新の Flash を指す別名を使う
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+# メインの Gemini が混雑で使えないときに順に試す、予備の Gemini（カンマ区切りで変えられる）
+GEMINI_BACKUP_MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_BACKUP_MODELS", "gemini-flash-lite-latest").split(",") if m.strip()]
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 # Gemini が使えないとき、つぶやき用に使う Claude
 CLAUDE_BACKUP_MODEL = "claude-sonnet-5-5"
@@ -62,15 +65,29 @@ def _call_gemini(system, user, schema=None, search=False, images=None):
         body["tools"] = [{"google_search": {}}]
     pics = [{"inline_data": {"mime_type": m, "data": d}} for m, d in (images or [])]
     body["contents"] = [{"role": "user", "parts": pics + [{"text": user}]}]
-    for wait in GEMINI_RETRY_WAITS + [None]:
-        res = requests.post(GEMINI_URL.format(model=GEMINI_MODEL),
-                            headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                            json=body, timeout=300)
-        # 混雑（429/503）や一時的な不具合（500）は、少し待ってやり直す
-        if res.status_code not in (429, 500, 502, 503, 504) or wait is None:
+    busy = (429, 500, 502, 503, 504)
+    for i, model in enumerate([GEMINI_MODEL] + GEMINI_BACKUP_MODELS):
+        if i:
+            print(f"🔁 混雑が続くので、予備の Gemini（{model}）で試します")
+        for wait in GEMINI_RETRY_WAITS + [None]:
+            try:
+                res = requests.post(GEMINI_URL.format(model=model),
+                                    headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                                    json=body, timeout=300)
+            except requests.exceptions.Timeout:
+                # 応答が返ってこないのも混雑として扱い、次のモデルへ
+                print(f"⏳ Gemini（{model}）が時間内に応答しませんでした")
+                res = None
+                break
+            # 混雑（429/503）や一時的な不具合（500）は、少し待ってやり直す
+            if res.status_code not in busy or wait is None:
+                break
+            print(f"⏳ Gemini が混雑しています（HTTP {res.status_code}）。{wait}秒待ってやり直します")
+            time.sleep(wait)
+        if res is not None and res.status_code not in busy:
             break
-        print(f"⏳ Gemini が混雑しています（HTTP {res.status_code}）。{wait}秒待ってやり直します")
-        time.sleep(wait)
+    if res is None:
+        raise LLMError("Gemini が時間内に応答しませんでした（予備のモデルも含む）")
     if res.status_code != 200:
         raise LLMError(f"Gemini API がエラーを返しました: HTTP {res.status_code} {res.text[:300]}")
     data = res.json()

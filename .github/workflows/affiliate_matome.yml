@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: affiliate-main
@@ -33,6 +34,8 @@ jobs:
       RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
       KOTORI_STORE_KEY: ${{ secrets.KOTORI_STORE_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -61,3 +64,25 @@ jobs:
           python _affiliate/push.py send --title "📝 まとめ記事を公開しました" \
             --body "数分でサイトに載ります。Pinterest や Threads のプロフィールから案内できます" \
             --url "https://keiyamada-ui.github.io/" --add 0 || true
+      - name: AI の切り替えを知らせる（同じお知らせが開いている間は、新しく作らない）
+        if: always() && steps.write.outputs.notice != ''
+        continue-on-error: true
+        env:
+          NOTICE: ${{ steps.write.outputs.notice }}
+        run: |
+          gh label create "AI切り替え" --color F4CCCC --description "Claude が使えず Gemini で作った" --force
+          open=$(gh issue list --repo "${{ github.repository }}" --label "AI切り替え" --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$open" ]; then
+            gh issue create --repo "${{ github.repository }}" --label "AI切り替え" \
+              --title "ℹ️ Claude が使えないため、Gemini で記事を作っています" \
+              --body "$NOTICE
+
+          Claude をチャージ（または API キーを登録）したら、この Issue を Close してください。"
+          fi
+      - name: 失敗したら知らせる
+        if: failure() || cancelled()
+        continue-on-error: true
+        run: |
+          python _affiliate/push.py send --title "⚠️ まとめ記事を作れませんでした" \
+            --body "GitHub の Actions でログを確認してください" \
+            --url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

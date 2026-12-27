@@ -332,7 +332,13 @@ def test_gemini_retries_when_busy(monkeypatch):
             return {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
     monkeypatch.setattr(llm.requests, "post", lambda *a, **k: R(statuses.pop(0)))
     assert llm._call_gemini("s", "u") == "ok" and statuses == []
-    statuses[:] = [503] * 4
+    # メインが混雑し続けたら予備のモデルに切り替え、予備も混雑なら諦める
+    calls = []
+    monkeypatch.setattr(llm, "GEMINI_BACKUP_MODELS", ["backup"])
+    statuses[:] = [503] * 4 + [200]
+    monkeypatch.setattr(llm.requests, "post", lambda url, **k: calls.append(url) or R(statuses.pop(0)))
+    assert llm._call_gemini("s", "u") == "ok" and "backup" in calls[-1]
+    statuses[:] = [503] * 8
     with pytest.raises(llm.LLMError):
         llm._call_gemini("s", "u")
 
