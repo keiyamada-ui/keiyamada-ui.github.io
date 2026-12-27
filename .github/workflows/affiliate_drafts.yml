@@ -40,6 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
+      PYTHONUNBUFFERED: "1"  # 時間切れで止まっても、途中までのログが残るように
       RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
       KOTORI_STORE_KEY: ${{ secrets.KOTORI_STORE_KEY }}
       RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
@@ -208,7 +209,8 @@ jobs:
           for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 5; done
 
       - name: 失敗したら Issue で知らせる
-        if: failure()
+        # 20分の時間切れで止まったとき（cancelled）も知らせる
+        if: failure() || cancelled()
         run: |
           python _affiliate/push.py send --title "⚠️ 投稿の下書きを作れませんでした" \
             --body "タップして「お知らせ」を確認してください" --url "https://keiyamada-ui.github.io/kotori/notices.html" || true
