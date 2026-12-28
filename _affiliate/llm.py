@@ -33,6 +33,10 @@ WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_use
                    "user_location": {"type": "approximate", "country": "JP", "timezone": "Asia/Tokyo"}}
 MAX_CONTINUATIONS = 4
 GEMINI_RETRY_WAITS = [10, 30, 60]
+# 1回の問い合わせを待つ長さ（秒）。いつもは数秒〜1分で返るので、これより長いときは混雑とみて次へ進む
+GEMINI_TIMEOUT = int(os.environ.get("GEMINI_TIMEOUT", "120"))
+# この実行の中で「混雑して使えなかった」Gemini。以降の問い合わせでは最初から飛ばして、時間切れを防ぐ
+_busy_models = set()
 
 
 class LLMError(RuntimeError):
@@ -66,14 +70,19 @@ def _call_gemini(system, user, schema=None, search=False, images=None):
     pics = [{"inline_data": {"mime_type": m, "data": d}} for m, d in (images or [])]
     body["contents"] = [{"role": "user", "parts": pics + [{"text": user}]}]
     busy = (429, 500, 502, 503, 504)
-    for i, model in enumerate([GEMINI_MODEL] + GEMINI_BACKUP_MODELS):
+    models = [GEMINI_MODEL] + GEMINI_BACKUP_MODELS
+    # 前の問い合わせで混雑していたモデルは飛ばす（全部混雑していたら、もう一度全部試す）
+    models = [m for m in models if m not in _busy_models] or models
+    if models[0] != GEMINI_MODEL:
+        print(f"🔁 さっき混雑していたので、最初から予備の Gemini（{models[0]}）を使います")
+    for i, model in enumerate(models):
         if i:
             print(f"🔁 混雑が続くので、予備の Gemini（{model}）で試します")
         for wait in GEMINI_RETRY_WAITS + [None]:
             try:
                 res = requests.post(GEMINI_URL.format(model=model),
                                     headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                                    json=body, timeout=300)
+                                    json=body, timeout=GEMINI_TIMEOUT)
             except requests.exceptions.Timeout:
                 # 応答が返ってこないのも混雑として扱い、次のモデルへ
                 print(f"⏳ Gemini（{model}）が時間内に応答しませんでした")
@@ -86,6 +95,7 @@ def _call_gemini(system, user, schema=None, search=False, images=None):
             time.sleep(wait)
         if res is not None and res.status_code not in busy:
             break
+        _busy_models.add(model)
     if res is None:
         raise LLMError("Gemini が時間内に応答しませんでした（予備のモデルも含む）")
     if res.status_code != 200:

@@ -321,6 +321,7 @@ def test_casual_falls_back_to_claude_sonnet(monkeypatch):
 
 def test_gemini_retries_when_busy(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "y")
+    monkeypatch.setattr(llm, "_busy_models", set())
     monkeypatch.setattr(llm.time, "sleep", lambda s: None)
     statuses = [503, 429, 200]
 
@@ -338,9 +339,36 @@ def test_gemini_retries_when_busy(monkeypatch):
     statuses[:] = [503] * 4 + [200]
     monkeypatch.setattr(llm.requests, "post", lambda url, **k: calls.append(url) or R(statuses.pop(0)))
     assert llm._call_gemini("s", "u") == "ok" and "backup" in calls[-1]
+    # メインが混雑していたら、次の問い合わせは最初から予備を使う（待ち時間で時間切れにならないように）
+    calls.clear()
+    statuses[:] = [200]
+    assert llm._call_gemini("s", "u") == "ok" and len(calls) == 1 and "backup" in calls[0]
     statuses[:] = [503] * 8
     with pytest.raises(llm.LLMError):
         llm._call_gemini("s", "u")
+
+
+def test_gemini_timeout_moves_to_backup(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "y")
+    monkeypatch.setattr(llm, "_busy_models", set())
+    monkeypatch.setattr(llm, "GEMINI_BACKUP_MODELS", ["backup"])
+    seen = []
+
+    class R:
+        status_code, text = 200, ""
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
+
+    def post(url, timeout, **k):
+        seen.append((url, timeout))
+        if "backup" not in url:
+            raise llm.requests.exceptions.Timeout()
+        return R()
+    monkeypatch.setattr(llm.requests, "post", post)
+    assert llm._call_gemini("s", "u") == "ok"
+    assert [("backup" in u) for u, _ in seen] == [False, True]
+    assert all(t == llm.GEMINI_TIMEOUT <= 120 for _, t in seen)
 
 
 def test_gemini_when_no_claude_key(monkeypatch):
