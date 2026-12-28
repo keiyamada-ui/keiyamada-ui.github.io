@@ -38,7 +38,8 @@ concurrency:
 jobs:
   drafts:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Gemini が混雑して予備のモデルに回る日もあるので、少し余裕を持たせる
+    timeout-minutes: 30
     env:
       PYTHONUNBUFFERED: "1"  # 時間切れで止まっても、途中までのログが残るように
       RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
@@ -209,7 +210,7 @@ jobs:
           for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 5; done
 
       - name: 失敗したら Issue で知らせる
-        # 20分の時間切れで止まったとき（cancelled）も知らせる
+        # 30分の時間切れで止まったとき（cancelled）も知らせる
         if: failure() || cancelled()
         run: |
           python _affiliate/push.py send --title "⚠️ 投稿の下書きを作れませんでした" \
