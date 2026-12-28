@@ -346,11 +346,16 @@ def test_gemini_retries_when_busy(monkeypatch):
     statuses[:] = [503] * 8
     with pytest.raises(llm.LLMError):
         llm._call_gemini("s", "u")
+    # 全部混雑したあとは、最後に答えを返した予備から試す
+    calls.clear()
+    statuses[:] = [200]
+    assert llm._call_gemini("s", "u") == "ok" and len(calls) == 1 and "backup" in calls[0]
 
 
 def test_gemini_timeout_moves_to_backup(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "y")
     monkeypatch.setattr(llm, "_busy_models", set())
+    monkeypatch.setattr(llm, "_last_ok_model", None)
     monkeypatch.setattr(llm, "GEMINI_BACKUP_MODELS", ["backup"])
     seen = []
 
