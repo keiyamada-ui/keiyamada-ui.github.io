@@ -1,100 +1,4 @@
 {
- "18000353823017992": {
-  "date": "2026-11-24",
-  "kind": "buzz",
-  "draft": "2026-11-24-buzz.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/DgH3AVloa2-",
-  "metrics": {
-   "views": 228,
-   "likes": 1,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-11-28"
- },
- "17920218057502201": {
-  "date": "2026-11-25",
-  "kind": "casual",
-  "draft": "2026-11-25-casual.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/DgJnsS0DeUr",
-  "metrics": {
-   "views": 10,
-   "likes": 0,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-12-02"
- },
- "18076309031785370": {
-  "date": "2026-11-25",
-  "kind": "buzz",
-  "draft": "2026-11-25-buzz.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/DgKsefeDnik",
-  "metrics": {
-   "views": 146,
-   "likes": 0,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-12-02"
- },
- "18226823656344784": {
-  "date": "2026-11-26",
-  "kind": "casual",
-  "draft": "2026-11-26-casual.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/DgMUmFKkXWg",
-  "metrics": {
-   "views": 39,
-   "likes": 0,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-12-03"
- },
- "18104698514417050": {
-  "date": "2026-11-27",
-  "kind": "buzz",
-  "draft": "2026-11-27-buzz.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/DgPvznZkQG9",
-  "metrics": {
-   "views": 91,
-   "likes": 0,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-12-04"
- },
- "18202178569384725": {
-  "date": "2026-11-28",
-  "kind": "casual",
-  "draft": "2026-11-28-casual.json",
-  "post_index": 0,
-  "permalink": "https://www.threads.com/@kotori.family/post/DgRWPuCDg0C",
-  "metrics": {
-   "views": 203,
-   "likes": 0,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  "own_replies": 0,
-  "fetched": "2026-12-05"
- },
  "17889570987691488": {
   "date": "2026-12-03",
   "kind": "casual",
@@ -285,7 +189,7 @@
    "quotes": 0
   },
   "own_replies": 1,
-  "fetched": "2026-12-24"
+  "fetched": "2026-12-29"
  },
  "18121745585326659": {
   "date": "2026-12-22",
@@ -301,7 +205,7 @@
    "quotes": 0
   },
   "own_replies": 1,
-  "fetched": "2026-12-24"
+  "fetched": "2026-12-29"
  },
  "18038667773879961": {
   "date": "2026-12-23",
@@ -310,13 +214,61 @@
   "post_index": 0,
   "permalink": "https://www.threads.com/@kotori.family/post/DhSS1zRlpW_",
   "metrics": {
-   "views": 42,
+   "views": 44,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
    "quotes": 0
   },
   "own_replies": 0,
-  "fetched": "2026-12-24"
+  "fetched": "2026-12-29"
+ },
+ "18066425330541464": {
+  "date": "2026-12-24",
+  "kind": "casual",
+  "draft": "2026-12-24-casual.json",
+  "post_index": 0,
+  "permalink": "https://www.threads.com/@kotori.family/post/DhUQ271mjGH",
+  "metrics": {
+   "views": 8,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  "own_replies": 0,
+  "fetched": "2026-12-29"
+ },
+ "18397869970224335": {
+  "date": "2026-12-24",
+  "kind": "pr",
+  "draft": "2026-12-24.json",
+  "post_index": 2,
+  "permalink": "https://www.threads.com/@kotori.family/post/DhU4qYjFcpb",
+  "metrics": {
+   "views": 1,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  "own_replies": 1,
+  "fetched": "2026-12-29"
+ },
+ "18133255990644307": {
+  "date": "2026-12-28",
+  "kind": "note",
+  "draft": "2026-12-28-note.json",
+  "post_index": 0,
+  "permalink": "https://www.threads.com/@kotori.family/post/Dhej0nclqUt",
+  "metrics": {
+   "views": 7,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  "own_replies": 1,
+  "fetched": "2026-12-29"
  }
 }

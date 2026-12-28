@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-29",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-29",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "小5がポテチ食べたあとの指でテレビのリモコン触ろうとした瞬間、思わず息を呑んだ。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "冬休みの昼ごはん、うどんとチャーハンを交互に出してるけどそろそろ限界かもしれない。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "ドアをノックして中2の返事を待つあの数秒、毎回ちょっと緊張する。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
