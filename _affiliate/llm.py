@@ -37,6 +37,8 @@ GEMINI_RETRY_WAITS = [10, 30, 60]
 GEMINI_TIMEOUT = int(os.environ.get("GEMINI_TIMEOUT", "120"))
 # この実行の中で「混雑して使えなかった」Gemini。以降の問い合わせでは最初から飛ばして、時間切れを防ぐ
 _busy_models = set()
+# この実行の中で最後に答えを返した Gemini。全部が混雑していたときは、これから試す
+_last_ok_model = None
 
 
 class LLMError(RuntimeError):
@@ -58,6 +60,7 @@ def _parse_json(text, schema):
 
 
 def _call_gemini(system, user, schema=None, search=False, images=None):
+    global _last_ok_model
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise LLMError("GEMINI_API_KEY が未設定です（GitHub Secrets を確認してください）")
@@ -71,8 +74,9 @@ def _call_gemini(system, user, schema=None, search=False, images=None):
     body["contents"] = [{"role": "user", "parts": pics + [{"text": user}]}]
     busy = (429, 500, 502, 503, 504)
     models = [GEMINI_MODEL] + GEMINI_BACKUP_MODELS
-    # 前の問い合わせで混雑していたモデルは飛ばす（全部混雑していたら、もう一度全部試す）
-    models = [m for m in models if m not in _busy_models] or models
+    # 前の問い合わせで混雑していたモデルは飛ばす。全部が混雑していたら、最後に答えを返したモデルから順にもう一度試す
+    models = ([m for m in models if m not in _busy_models]
+              or sorted(models, key=lambda m: m != _last_ok_model))
     if models[0] != GEMINI_MODEL:
         print(f"🔁 さっき混雑していたので、最初から予備の Gemini（{models[0]}）を使います")
     for i, model in enumerate(models):
@@ -98,6 +102,8 @@ def _call_gemini(system, user, schema=None, search=False, images=None):
         _busy_models.add(model)
     if res is None:
         raise LLMError("Gemini が時間内に応答しませんでした（予備のモデルも含む）")
+    if res.status_code == 200:
+        _last_ok_model = model
     if res.status_code != 200:
         raise LLMError(f"Gemini API がエラーを返しました: HTTP {res.status_code} {res.text[:300]}")
     data = res.json()
