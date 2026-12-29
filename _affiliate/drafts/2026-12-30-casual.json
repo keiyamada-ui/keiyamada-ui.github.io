@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-30",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-30",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "大掃除用に買った新しい雑巾を、中2が一番汚い玄関の床から使い始めたときの何とも言えない気持ち。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "洗面所のハンドソープ、底に少し残ってるのに新しいの開けられると地味に気になってしまう。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "小5がテレビ欄に蛍光ペンでびっしり線引いてる。冬休みの気合いの入りどころそこか。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
