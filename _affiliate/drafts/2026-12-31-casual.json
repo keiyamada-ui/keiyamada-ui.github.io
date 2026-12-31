@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-31",
+  "kind": "casual",
+  "title": "💬 つぶやき 2026-12-31",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "夕方に中2の靴をそろえようとしたら、左右がバラバラの向きで脱いであるのを見て見なかったことにした。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "小5が使ったあとの歯ブラシ、毛先がちょっと開いてるのが気になってしまい自分の分を磨いたあとついつい直しちゃう。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "朝起きたらリビングのテーブルの上に昨日の教科書がまだ開いたまま置いてあって、朝からため息が出る。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}
