@@ -1,0 +1,31 @@
+{
+  "date": "2027-01-02",
+  "kind": "casual",
+  "title": "💬 つぶやき 2027-01-02",
+  "errors": [],
+  "warnings": [],
+  "posts": [
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "みかんの皮を細かくちぎってテーブルに広げていく小5。そのまままとめて捨ててくれ。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "脱いだパーカーを椅子の背もたれに重ねていく中2、もう4着目で雪崩が起きそう。",
+      "thread_parts": [],
+      "reply_text": ""
+    },
+    {
+      "type": "casual",
+      "angle": "日常",
+      "text": "爪切り使ったあと、カバーを元に戻さずに置いてあるのを見つけてそっと直した。",
+      "thread_parts": [],
+      "reply_text": ""
+    }
+  ],
+  "neta_used": []
+}

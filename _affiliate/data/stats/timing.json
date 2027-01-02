@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-02",
  "min_posts": 3,
  "slots": [
   {
    "slot": 1,
    "name": "昼（短い投稿）",
-   "posts": 7,
-   "views": 54,
+   "posts": 8,
+   "views": 50,
    "buckets": [
     {
      "from": 690,
@@ -30,8 +30,8 @@
      "from": 750,
      "to": 780,
      "label": "12:30〜13:00",
-     "posts": 5,
-     "views": 72,
+     "posts": 6,
+     "views": 63,
      "likes": 0.0,
      "best": false
     }
